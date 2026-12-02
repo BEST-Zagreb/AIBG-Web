@@ -85,7 +85,7 @@
         btn.rel = "noopener";
       } else {
         btn.setAttribute("aria-disabled", "true");
-        btn.href = "#o-aibg";
+        btn.href = "/#o-aibg";
         btn.textContent =
           state === "zatvoreno" ? "Prijave zatvorene" :
           state === "uskoro-link" ? "Prijave uskoro" :
@@ -169,6 +169,7 @@
   function renderPartneri(list) {
     const root = $("[data-partneri]");
     if (!root || !list || !list.length) return;
+    $$('[data-needs="partneri"]').forEach((n) => (n.hidden = false));
     root.replaceChildren(...list.map((p) => {
       const inner = p.logo
         ? el("img", { src: p.logo, alt: p.naziv, loading: "lazy" })
@@ -308,27 +309,50 @@
     update();
   }
 
+  // ── Pregled s lokalno instaliranim Neuropol X (?font=x, isključuje se s ?font=default) ──
+  // Datoteka fonta se ne poslužuje: preglednik koristi font instaliran na računalu posjetitelja.
+  function initFontPreview() {
+    const q = new URLSearchParams(location.search).get("font");
+    try {
+      if (q === "x") localStorage.setItem("aibg-font", "x");
+      if (q === "default") localStorage.removeItem("aibg-font");
+      if (localStorage.getItem("aibg-font") !== "x") return;
+    } catch {
+      if (q !== "x") return;
+    }
+    document.documentElement.classList.add("font-x");
+    document.fonts.load('48px "Neuropol X lokalni"').then(() => {
+      const ok = document.fonts.check('48px "Neuropol X lokalni"');
+      const off = new URL(location.href);
+      off.searchParams.set("font", "default");
+      document.body.append(el("div", { class: "font-badge", role: "status" },
+        el("span", { text: ok ? "Pregled: Neuropol X (s vašeg računala)" : "Neuropol X nije instaliran na ovom računalu" }),
+        el("a", { href: off.pathname + off.search + off.hash, text: "isključi" })));
+    });
+  }
+
   // ── Pokretanje ──────────────────────────────────────────
+  // Svaki dio se pokreće samo ako stranica ima njegovu sekciju.
+  const sections = [
+    ["[data-faq]", "/data/faq.json", [], renderFAQ],
+    ["[data-raspored-tabs]", "/data/raspored.json", { dani: [] }, renderRaspored],
+    ["[data-partneri]", "/data/partneri.json", [], renderPartneri],
+    ["[data-galerija]", "/data/galerija.json", [], renderGalerija],
+    ["[data-tim]", "/data/tim.json", [], renderTim],
+  ];
+
   document.addEventListener("DOMContentLoaded", async () => {
+    initFontPreview();
     initNav();
     $$("[data-godina]").forEach((n) => (n.textContent = String(new Date().getFullYear())));
-    if (!$("[data-faq]")) return; // podstranice trebaju samo izbornik
 
-    const [cfg, faq, raspored, partneri, galerija, tim] = await Promise.all([
-      loadJSON("/data/config.json", {}),
-      loadJSON("/data/faq.json", []),
-      loadJSON("/data/raspored.json", { dani: [] }),
-      loadJSON("/data/partneri.json", []),
-      loadJSON("/data/galerija.json", []),
-      loadJSON("/data/tim.json", []),
-    ]);
+    const lists = sections
+      .filter(([sel]) => $(sel))
+      .map(([, path, fallback, render]) => loadJSON(path, fallback).then(render));
+    const cfg = await loadJSON("/data/config.json", {});
     initPrijave(cfg);
     initLokacija(cfg);
-    renderFAQ(faq);
-    renderRaspored(raspored);
-    renderPartneri(partneri);
     initPartnerForm(cfg);
-    renderGalerija(galerija);
-    renderTim(tim);
+    await Promise.all(lists);
   });
 })();

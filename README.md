@@ -44,13 +44,14 @@ Sve što se mijenja tijekom pripreme natjecanja je u `data/`:
 | ---------------------- | ---------------------------------------------------------------------------------------------- |
 | `data/config.json`     | **lokacija**, datumi i **link prijave**, uključivanje forme za partnere                        |
 | `data/raspored.json`   | raspored po danima; dok je prazan, sekcija i stavka "Raspored" u izborniku su skrivene         |
-| `data/partneri.json`   | partneri projekta; dok je prazan, prikazuje se samo poziv za partnere                          |
+| `data/partneri.json`   | partneri projekta; dok je prazan, sekcija "Partneri projekta" na početnoj je skrivena          |
 | `data/faq.json`        | česta pitanja; pitanje s praznim `odgovor` se ne prikazuje                                      |
 | `data/tim.json`        | organizacijski tim (ime, uloga, e-mail, slika)                                                 |
 | `data/galerija.json`   | fotografije u galeriji (`src` velika, `mala` za mrežu, `opis` za čitače zaslona)                |
 
 Tekstovi sekcija (Zašto sudjelovati, igra, BEST Zagreb) su izravno u `index.html`. Prethodna izdanja su u
-`prethodna-izdanja/index.html`.
+`prethodna-izdanja/index.html`, a stranica za tvrtke (poziv i forma "Zatražite ponudu") u `partneri/index.html`.
+Gumbi "Prijave" i "Postanite partner" su u zaglavlju (na mobitelu ispod naslova).
 
 ### Prijave
 
@@ -124,7 +125,12 @@ potvrditi na Cloudflareu.
 ## Fontovi
 
 Naslovi koriste **Neuropol** (javno vlasništvo, CC0), a tekst **Work Sans** (OFL). Oba su u `fonts/` i poslužuju se
-s naše domene. Figma koristi Neuropol X, čija besplatna licenca ne dopušta web fontove; detalji u `fonts/LICENCE.md`.
+s naše domene. Figma koristi Neuropol X, čija besplatna licenca ne dopušta web fontove (Desktop EULA, točka 4.3);
+detalji u `fonts/LICENCE.md`.
+
+Kako bi stranica izgledala s Neuropol X: instaliraj Neuropol X Regular na svoje računalo (besplatni paket s
+typodermicfonts.com/downloads/) i otvori stranicu s `?font=x`, npr. <https://aibg.dev.best.hr/?font=x>.
+Preglednik tada koristi font s tvog računala; stranica ga ne poslužuje. Isključuje se s `?font=default`.
 
 ## Prošla izdanja
 

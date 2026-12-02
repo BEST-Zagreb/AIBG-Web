@@ -56,12 +56,15 @@
           <li><a href="#o-aibg">O AIBG-u</a></li>
           <li data-needs="raspored" hidden><a href="#raspored">Raspored</a></li>
           <li><a href="#faq">FAQ</a></li>
-          <li><a href="#partneri">Partneri</a></li>
           <li><a href="/prethodna-izdanja/">Prethodna izdanja</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
+          <li class="nav-cta"><a href="/partneri/">Postanite partner</a></li>
         </ul>
       </nav>
-      <a class="btn btn--cta" id="prijava-gumb" href="#o-aibg" aria-disabled="true" data-prijava>Prijave od 30. 1.</a>
+      <div class="header-ctas">
+        <a class="btn" id="prijava-gumb" href="/#o-aibg" aria-disabled="true" data-prijava>Prijave od 30. 1.</a>
+        <a class="btn btn--ghost" href="/partneri/">Postanite partner</a>
+      </div>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="izbornik"><span></span><span class="visually-hidden">Izbornik</span></button>
     </div>
   </header>
@@ -87,6 +90,10 @@
             </li>
           </ul>
           <p class="hero__note" data-prijava-tekst>Prijave se otvaraju <strong>30. siječnja 2027.</strong></p>
+        </div>
+        <div class="hero__ctas">
+          <a class="btn" href="/#o-aibg" aria-disabled="true" data-prijava>Prijave od 30. 1.</a>
+          <a class="btn btn--ghost" href="/partneri/">Postanite partner</a>
         </div>
       </div>
     </section>
@@ -174,76 +181,12 @@
       </div>
     </section>
 
-    <section class="section section--center" id="partneri" aria-labelledby="partneri-naslov">
+    <section class="section section--center" id="partneri" aria-labelledby="partneri-naslov" data-needs="partneri" hidden>
       <div class="wrap">
         <h2 class="section-title section-title--solo" id="partneri-naslov">Partneri projekta</h2>
         <p class="lead">AIBG nastaje u suradnji s vodećim tehnološkim kompanijama koje prepoznaju potencijal mladih inženjera.</p>
-        <div class="partners" data-partneri hidden></div>
-
-        <div class="pitch">
-          <div class="card pitch__info">
-            <p class="eyebrow">Postanite partner</p>
-            <h3 class="pitch__title">Upoznajte studente koji programiraju AI pod pritiskom.</h3>
-            <p class="card__text">AIBG je studentski AI hackathon koji BEST Zagreb organizira od 2015. godine, a u ožujku 2027. održava se jedanaesti put. Kao partner dolazite izravno do studenata koji programiraju, treniraju AI agente i rješavaju zadatak pod vremenskim pritiskom.</p>
-            <ul class="stats">
-              <li><strong>123</strong><span>prijave</span></li>
-              <li><strong>45</strong><span>natjecatelja</span></li>
-              <li><strong>12</strong><span>timova</span></li>
-              <li><strong>82 %</strong><span>natjecatelja s FER-a</span></li>
-            </ul>
-            <p class="stats__note">Brojke s AIBG-a X (ožujak 2026.)</p>
-            <ul class="ticks">
-              <li>Vaš logo na web stranici, plakatima i objavama BEST-a Zagreb na društvenim mrežama</li>
-              <li>Prisutnost na natjecanju i izravan kontakt s natjecateljima</li>
-              <li>Paket po mjeri vaših ciljeva, a detalje šaljemo u ponudi</li>
-            </ul>
-          </div>
-
-          <div class="card form" data-partner-box>
-            <h3 class="form__title">Zatražite ponudu</h3>
-            <p class="form__intro">Javite nam se i poslat ćemo vam ponudu za suradnju na AIBG-u XI.</p>
-            <div class="partner-contact" data-partner-fallback>
-              <img class="partner-contact__photo" src="/img/tim/lea-krznaric.webp" alt="" width="600" height="600" loading="lazy">
-              <div>
-                <p class="partner-contact__name">Lea Krznarić</p>
-                <p class="partner-contact__role">Odgovorna za odnose s tvrtkama</p>
-              </div>
-              <a class="btn mailto-cta" href="mailto:lea.krznaric@best.hr?subject=Partnerstvo%20AIBG%20XI" data-partner-mail>Pišite nam: lea.krznaric@best.hr</a>
-              <p class="partner-contact__alt">ili na <a href="mailto:aibg@best.hr">aibg@best.hr</a></p>
-            </div>
-            <form data-partner-form hidden novalidate>
-              <div class="field">
-                <label for="p-tvrtka">Tvrtka</label>
-                <input id="p-tvrtka" name="tvrtka" type="text" autocomplete="organization" required maxlength="200">
-              </div>
-              <div class="field">
-                <label for="p-ime">Ime i prezime</label>
-                <input id="p-ime" name="ime" type="text" autocomplete="name" required maxlength="200">
-              </div>
-              <div class="field">
-                <label for="p-email">E-mail</label>
-                <input id="p-email" name="email" type="email" autocomplete="email" required maxlength="254">
-              </div>
-              <div class="field">
-                <label for="p-poruka">Poruka (neobavezno)</label>
-                <textarea id="p-poruka" name="poruka" maxlength="2000"></textarea>
-              </div>
-              <div class="hp" aria-hidden="true">
-                <label for="p-web">Web stranica</label>
-                <input id="p-web" name="web" type="text" tabindex="-1" autocomplete="off">
-              </div>
-              <label class="check">
-                <input type="checkbox" name="privola" value="da" required>
-                <span>Slažem se da BEST Zagreb spremi ove podatke i koristi ih samo za slanje ponude i dogovor oko partnerstva na AIBG-u XI. Podatke brišemo nakon natjecanja.</span>
-              </label>
-              <div data-turnstile></div>
-              <button class="btn" type="submit">Pošalji upit</button>
-              <p class="form__status" role="status" aria-live="polite" data-partner-status></p>
-            </form>
-          </div>
-        </div>
-        <span class="tri tri--partner-a" aria-hidden="true"><svg><use href="#trokut"/></svg></span>
-        <span class="tri tri--partner-b" aria-hidden="true"><svg><use href="#trokut"/></svg></span>
+        <div class="partners" data-partneri></div>
+        <a class="btn btn--ghost partners-cta" href="/partneri/">Postanite partner</a>
       </div>
     </section>
 
