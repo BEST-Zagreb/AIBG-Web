@@ -1,0 +1,3 @@
+# Kopirati u .dev.vars za lokalni rad (wrangler dev). Ovo je Cloudflareov testni ključ koji uvijek prolazi.
+# Pravi ključ se postavlja naredbom: npx wrangler secret put TURNSTILE_SECRET
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

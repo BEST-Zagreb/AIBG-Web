@@ -1,1 +1,5 @@
 .wrangler/
+node_modules/
+.dev.vars
+wrangler.local.jsonc
+.gstack/
