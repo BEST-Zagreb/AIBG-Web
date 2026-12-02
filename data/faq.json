@@ -1,0 +1,18 @@
+[
+  {
+    "pitanje": "Nemam gotov tim — mogu li se svejedno prijaviti?",
+    "odgovor": "Da. Prijavi već okupljenu ekipu s faksa ili se prijavi samostalno – naš tim će te spojiti s drugim pojedincima u jak natjecateljski tim."
+  },
+  {
+    "pitanje": "Moram li znati napredni Machine Learning da bih sudjelovao/la?",
+    "odgovor": "Ne. Nije nužno koristiti neuronske mreže. Pobjednički botovi često kombiniraju pametno pretraživanje stabla (MCTS, A*), predviđanje protivnika i brzu heuristiku."
+  },
+  {
+    "pitanje": "Što trebam ponijeti na natjecanje?",
+    "odgovor": "Ponesi vlastiti laptop, punjač i dobru volju (po želji i vreću za spavanje ako planiraš odmoriti u chill zoni). Za brzi internet, produžne kablove, svu hranu, grickalice i kavu brinemo mi."
+  },
+  {
+    "pitanje": "Je li sudjelovanje besplatno i tko se može prijaviti?",
+    "odgovor": "Da, sudjelovanje je besplatno. Prijaviti se mogu svi studenti."
+  }
+]

@@ -4,5 +4,12 @@
 .assetsignore
 .nojekyll
 .wrangler
+.gstack
+.dev.vars
+.dev.vars.example
+node_modules
+worker
+migrations
 wrangler.jsonc
+wrangler.local.jsonc
 README.md

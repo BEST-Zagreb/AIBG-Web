@@ -1,14 +1,49 @@
 {
-  // Static site on Cloudflare Workers static assets, deployed by Workers Builds on every push to the default branch.
+  // Statična stranica na Cloudflare Workers + mali Worker za formu "Postanite partner".
+  // Workers Builds deploya granu main na aibg.best.hr, a dev na aibg.dev.best.hr.
   "name": "aibg-web",
-  "compatibility_date": "2026-09-11",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    // Samo /api/* pokreće Worker. Sve ostalo su statične datoteke, besplatne i bez limita.
+    "run_worker_first": ["/api/*"]
   },
-  // The dev branch deploys as its own Worker (aibg-web-dev) through Workers Builds, so it can carry a stable hostname.
+  "vars": {
+    "ALLOWED_HOSTS": "aibg.best.hr",
+    "MAIL_FROM": "web@aibg.best.hr",
+    "MAIL_TO": "lea.krznaric@best.hr",
+    "MAIL_CC": "hana.hodak@best.hr"
+  },
+  // ── Forma za partnere ───────────────────────────────────────────────────────
+  // Odkomentirati kad su na Cloudflareu napravljeni D1 baza, Email Routing i
+  // potvrđene adrese (koraci u README.md, "Forma za partnere").
+  // "d1_databases": [
+  //   { "binding": "DB", "database_name": "aibg-web", "database_id": "UPISATI_ID_BAZE", "migrations_dir": "migrations" }
+  // ],
+  // "send_email": [
+  //   { "name": "EMAIL", "allowed_destination_addresses": ["lea.krznaric@best.hr", "hana.hodak@best.hr"] }
+  // ],
   "env": {
-    "dev": { "name": "aibg-web-dev" }
+    // Grana dev se deploya kao zaseban Worker (aibg-web-dev) na aibg.dev.best.hr.
+    // Wrangler ne nasljeđuje vars i bindinge u okruženja, zato su ponovljeni.
+    "dev": {
+      "name": "aibg-web-dev",
+      "vars": {
+        "ALLOWED_HOSTS": "aibg.dev.best.hr",
+        "MAIL_FROM": "web@aibg.best.hr",
+        "MAIL_TO": "lea.krznaric@best.hr",
+        "MAIL_CC": "hana.hodak@best.hr"
+      }
+      // ,"d1_databases": [
+      //   { "binding": "DB", "database_name": "aibg-web", "database_id": "UPISATI_ID_BAZE", "migrations_dir": "migrations" }
+      // ],
+      // "send_email": [
+      //   { "name": "EMAIL", "allowed_destination_addresses": ["lea.krznaric@best.hr", "hana.hodak@best.hr"] }
+      // ]
+    }
   }
 }

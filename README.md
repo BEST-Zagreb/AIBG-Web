@@ -1,67 +1,139 @@
 # AIBG
 
-Static archive of the website that ran at **best.hr/aibg** until 2026-09-10, when the WordPress server
-behind it was retired. Every page here is plain HTML. There is no database, no PHP and nothing to
-keep patched.
+Web stranica **AI BattleGround XI** (13. i 14. ožujka 2027.), studentskog AI hackathona koji organizira BEST Zagreb.
+Izrađena prema Figma dizajnu (datoteka "AIBG", stranica Web, okvir `Desktop - 3`).
 
-Home: **https://aibg.best.hr/**
-
-- 5 published pages, 531 files, 116.0 MB
-- Verified: every page and asset requested over HTTP, 452 URLs, **0 failures**
-- Verified: every page rendered in a browser, **0 broken images**
-
-## Looking at it locally
-
-    python3 -m http.server 8000
-
-Then open <http://127.0.0.1:8000/>. Any static file server works, and so does dragging the folder
-into Cloudflare Pages or Netlify.
-
-## How it was made
-
-Mirrored with `wget`, then checked against the site's own database rather than by clicking around,
-because a crawler only finds pages that something links to. The full method, the tooling and the
-verification results live in the migration notes alongside this archive.
-
-## What deliberately differs from the original
-
-This is a faithful copy with three exceptions, all of them deliberate.
-
-### Links were made relative
-
-Every reference to `best.hr` that pointed at a file in this archive was rewritten to a relative
-path, so the site is self-contained and does not call a server that no longer exists. Links to
-genuinely external sites are untouched.
-
-### Personal contact details were replaced
-
-Named personal email addresses and mobile phone numbers were replaced with the organisation's role
-address, **aibg@best.hr**. This archive is public and outlives the students named in it. People's names
-stay, as credit; their private contact details do not.
-
-### Links that led nowhere were repaired or removed
-
-Some links were already broken on the live site. Where the target still existed under a different
-address it was repointed; where it existed nowhere the link was removed and the surrounding
-content left in place.
-
-## Licence
-
-The content, images and copy belong to BEST Zagreb. Third-party theme and plugin assets under
-`wp-content/` remain under their own licences and are included only because the pages need them to
-render as they originally did.
+Običan HTML, CSS i JavaScript, bez frameworka i build koraka, po uzoru na
+[BEST-Design-Days-Web](https://github.com/BEST-Zagreb/BEST-Design-Days-Web). Jedini kod na poslužitelju je mali Worker
+za formu "Postanite partner" (`worker/index.js`).
 
 ## Hosting
 
-Live at <https://aibg.best.hr/>, served by Cloudflare Workers as static files straight from this repository.
-Every push to `main` is deployed by Workers Builds within a minute or two. The `dev` branch deploys the same way to <https://aibg.dev.best.hr/> for trying changes first.
+Live na <https://aibg.best.hr/>, poslužuje Cloudflare Workers izravno iz ovog repozitorija.
+Svaki push na `main` Workers Builds deploya za minutu-dvije. Grana `dev` deploya se na isti način na
+<https://aibg.dev.best.hr/> za isprobavanje promjena.
+`wrangler.jsonc` je konfiguracija Workera, a `.assetsignore` popis datoteka koje se nikad ne poslužuju; zadržati oboje.
 
-## Editions
+Statične datoteke su besplatne i bez limita. Worker se pokreće samo za `/api/*`, odnosno kad netko pošalje formu za partnere.
 
-Older editions live in their own repositories and year hostnames, so a rebuild of this site never touches them: the AIBG v3.0 site from autumn 2017 is at <https://2017.aibg.best.hr/> ([AIBG-Web-2017](https://github.com/BEST-Zagreb/AIBG-Web-2017)). The AIBG Final 2023 in Zagreb is at <https://aibgfinal.best.hr/> ([AIBG-Final-Zagreb-2023-Web](https://github.com/BEST-Zagreb/AIBG-Final-Zagreb-2023-Web)). When this edition is replaced, freeze it the same way under `<year>.aibg.best.hr`.
+## Pokretanje lokalno
 
-## Wayback Machine
+Podaci se učitavaju iz JSON datoteka (`fetch`), pa stranicu treba otvoriti preko servera, ne dvoklikom:
 
-The site ran at <https://best.hr/aibg/>. The Internet Archive's calendar for it is <https://web.archive.org/web/*/https://best.hr/aibg/*>.
-Checked on 2026-09-11: captures run from 2015-10-23 to at least 2026-04-22, with 25 distinct HTML pages answering 200. A fresh capture of every published page was requested on 2026-09-11.
-This repository is the complete copy of the site as it was frozen; the archive is a partial, independent second copy.
+```bash
+python -m http.server 8000
+# pa otvori http://localhost:8000
+```
+
+Za isprobavanje forme za partnere (Worker, lokalna D1 baza i lažno slanje e-maila):
+
+```bash
+cp .dev.vars.example .dev.vars                      # Turnstile testni ključ
+npx wrangler d1 migrations apply aibg-web --local -c wrangler.local.jsonc
+npx wrangler dev -c wrangler.local.jsonc            # http://localhost:8787
+```
+
+`wrangler.local.jsonc` je kopija `wrangler.jsonc` s odkomentiranim `d1_databases` i `send_email` (u `.gitignore`).
+Lokalno Wrangler ne šalje prave e-mailove nego ih sprema u datoteke i ispiše putanju u terminalu.
+
+## Uređivanje sadržaja
+
+Sve što se mijenja tijekom pripreme natjecanja je u `data/`:
+
+| Datoteka               | Što sadrži                                                                                     |
+| ---------------------- | ---------------------------------------------------------------------------------------------- |
+| `data/config.json`     | **lokacija**, datumi i **link prijave**, uključivanje forme za partnere                        |
+| `data/raspored.json`   | raspored po danima; dok je prazan, sekcija i stavka "Raspored" u izborniku su skrivene         |
+| `data/partneri.json`   | partneri projekta; dok je prazan, prikazuje se samo poziv za partnere                          |
+| `data/faq.json`        | česta pitanja; pitanje s praznim `odgovor` se ne prikazuje                                      |
+| `data/tim.json`        | organizacijski tim (ime, uloga, e-mail, slika)                                                 |
+| `data/galerija.json`   | fotografije u galeriji (`src` velika, `mala` za mrežu, `opis` za čitače zaslona)                |
+
+Tekstovi sekcija (Zašto sudjelovati, igra, BEST Zagreb) su izravno u `index.html`. Prethodna izdanja su u
+`prethodna-izdanja/index.html`.
+
+### Prijave
+
+```json
+"prijave": {
+  "otvaranje": "2027-01-30T00:00:00+01:00",
+  "zatvaranje": "2027-03-04T23:59:59+01:00",
+  "link": ""
+}
+```
+
+Gumb u zaglavlju i rečenica ispod naslova mijenjaju se sami prema datumu:
+prije otvaranja piše "Prijave od 30. 1.", od otvaranja gumb "Prijavi se" vodi na `link`, a nakon zatvaranja
+piše "Prijave zatvorene". Ako je otvaranje prošlo a `link` je prazan, piše "Prijave uskoro". Link je Google Forma
+za prijave (odgovori u tablici u mapi Pax, AIBG 2027 (11.0)).
+
+### Raspored
+
+```json
+{
+  "dani": [
+    {
+      "dan": "DAN 1",
+      "datum": "Subota, 13.3.",
+      "stavke": [
+        { "vrijeme": "16:00", "naziv": "Službeno otvaranje" },
+        { "vrijeme": "17:00", "naziv": "Početak hackathona", "istaknuto": true }
+      ]
+    }
+  ]
+}
+```
+
+### Partneri
+
+```json
+[
+  { "naziv": "Ime tvrtke", "logo": "/img/partneri/ime-tvrtke.svg", "url": "https://..." }
+]
+```
+
+Logotipove spremiti u `img/partneri/` (SVG ili PNG na prozirnoj podlozi, svijetli za tamnu pozadinu).
+Izvor logotipova: Drive, AIBG 2027 (11.0) → Logotipovi → Logići firmi.
+
+## Forma za partnere
+
+Gumb "Pošalji upit" sprema upit u Cloudflare D1 (tablica `partner_upiti`) i šalje e-mail Lei (kopija Hani)
+s adresom tvrtke u Reply-To, pa se na upit odgovara običnim Replyjem. Dok forma nije uključena,
+umjesto nje stoji gumb za e-mail Lei.
+
+Jednokratno postavljanje na Cloudflareu (račun BEST Zagreb):
+
+1. **D1 baza:** `npx wrangler d1 create aibg-web`, pa ID upisati u `wrangler.jsonc` (oba mjesta) i odkomentirati
+   `d1_databases`. Tablicu napraviti s `npx wrangler d1 migrations apply aibg-web --remote`.
+2. **Email Routing na poddomeni:** best.hr pošta ide preko Googlea, zato Email Routing uključiti na poddomeni
+   `aibg.best.hr` (Compute → Email Service → Email Routing), ne na best.hr. Pošiljatelj je `web@aibg.best.hr`.
+3. **Adrese primatelja:** pod Destination addresses dodati `lea.krznaric@best.hr` i `hana.hodak@best.hr`;
+   obje moraju kliknuti link za potvrdu. Zatim odkomentirati `send_email` u `wrangler.jsonc`.
+4. **Turnstile:** napraviti widget za `aibg.best.hr` i `aibg.dev.best.hr`. Site key upisati u
+   `data/config.json` (`partneri.turnstileSiteKey`), a tajni ključ postaviti s
+   `npx wrangler secret put TURNSTILE_SECRET` (i s `--env dev` za dev).
+5. U `data/config.json` staviti `"forma": true`.
+
+Trošak: sve je unutar besplatnih limita (100.000 Worker zahtjeva i 100.000 zapisa u D1 dnevno; e-mailovi na
+potvrđene adrese su besplatni). Upite pregledati u Cloudflare dashboardu (D1 → aibg-web → Console):
+`SELECT * FROM partner_upiti ORDER BY id DESC;` Nakon natjecanja obrisati: `DELETE FROM partner_upiti;`
+
+Sljedeće godine u `wrangler.jsonc` promijeniti `MAIL_TO`, `MAIL_CC` i `allowed_destination_addresses`, a nove adrese
+potvrditi na Cloudflareu.
+
+## Fontovi
+
+Naslovi koriste **Neuropol** (javno vlasništvo, CC0), a tekst **Work Sans** (OFL). Oba su u `fonts/` i poslužuju se
+s naše domene. Figma koristi Neuropol X, čija besplatna licenca ne dopušta web fontove; detalji u `fonts/LICENCE.md`.
+
+## Prošla izdanja
+
+Statična kopija stare WordPress stranice (AIBG X, do 2026.) sačuvana je u grani
+[`aibg_x_2026-12-02`](https://github.com/BEST-Zagreb/AIBG-Web/tree/aibg_x_2026-12-02) i ne poslužuje se.
+Starija izdanja imaju vlastite repozitorije i adrese: AIBG v3.0 iz 2017. na <https://2017.aibg.best.hr/>
+([AIBG-Web-2017](https://github.com/BEST-Zagreb/AIBG-Web-2017)) i AIBG Final 2023 na <https://aibgfinal.best.hr/>
+([AIBG-Final-Zagreb-2023-Web](https://github.com/BEST-Zagreb/AIBG-Final-Zagreb-2023-Web)).
+
+## Licenca
+
+Sadržaj, fotografije i tekstovi pripadaju BEST-u Zagreb. Fontovi su pod vlastitim licencama (`fonts/LICENCE.md`).
