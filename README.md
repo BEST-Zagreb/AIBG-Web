@@ -50,7 +50,7 @@ Sve što se mijenja tijekom pripreme natjecanja je u `data/`:
 | `data/galerija.json`   | fotografije u galeriji (`src` velika, `mala` za mrežu, `opis` za čitače zaslona)                |
 
 Tekstovi sekcija (Zašto sudjelovati, igra, BEST Zagreb) su izravno u `index.html`. Prethodna izdanja su u
-`prethodna-izdanja/index.html`, a stranica za tvrtke (poziv i forma "Zatražite ponudu") u `partneri/index.html`.
+`prethodna-izdanja/index.html`, a stranica za tvrtke (poziv i polje za e-mail "Zainteresirani smo") u `partneri/index.html`.
 Gumbi "Prijave" i "Postanite partner" su u zaglavlju (na mobitelu ispod naslova).
 
 ### Prijave
@@ -98,9 +98,11 @@ Izvor logotipova: Drive, AIBG 2027 (11.0) → Logotipovi → Logići firmi.
 
 ## Forma za partnere
 
-Gumb "Pošalji upit" sprema upit u Cloudflare D1 (tablica `partner_upiti`) i šalje e-mail Lei (kopija Hani)
-s adresom tvrtke u Reply-To, pa se na upit odgovara običnim Replyjem. Dok forma nije uključena,
-umjesto nje stoji gumb za e-mail Lei.
+Tvrtka upiše samo e-mail i klikne "Zainteresirani smo". Worker adresu sprema u Cloudflare D1 (tablica
+`partner_upiti`) i šalje e-mail Lei (kopija Hani) s tom adresom u Reply-To, pa se odgovara običnim Replyjem.
+Dok forma nije uključena (`"forma": false`), isti gumb otvori posjetiteljev program za e-mail s pripremljenom
+porukom Lei. To radi samo ako posjetitelj ima postavljen program za e-mail, pa formu uključiti prije nego što
+se stranica šalje tvrtkama. Ispod forme uvijek stoji Lein e-mail za izravan kontakt.
 
 Jednokratno postavljanje na Cloudflareu (račun BEST Zagreb):
 
