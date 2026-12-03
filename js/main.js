@@ -186,40 +186,51 @@
     const pc = cfg.partneri || {};
     const box = $("[data-partner-box]");
     const form = $("[data-partner-form]");
-    const fallback = $("[data-partner-fallback]");
-    const mail = $("[data-partner-mail]");
     if (!box || !form) return;
-    if (pc.kontaktEmail && mail) {
-      mail.href = `mailto:${pc.kontaktEmail}?subject=${encodeURIComponent("Partnerstvo AIBG XI")}`;
-      mail.textContent = `Pišite nam: ${pc.kontaktEmail}`;
+    const contact = pc.kontaktEmail || "aibg@best.hr";
+    const subject = encodeURIComponent("Partnerstvo AIBG XI");
+    for (const a of $$("[data-partner-mail]")) {
+      a.href = `mailto:${contact}?subject=${subject}`;
+      a.textContent = contact;
     }
-    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-    const siteKey = local ? TURNSTILE_TEST_KEY : pc.turnstileSiteKey;
-    if (!pc.forma || !siteKey) return; // dok Worker nije postavljen, ostaje mailto
-
-    fallback.hidden = true;
-    form.hidden = false;
-    const holder = $("[data-turnstile]", form);
-    let widgetId = null;
-    window.aibgTurnstileReady = () => {
-      widgetId = window.turnstile.render(holder, { sitekey: siteKey, action: "partner", theme: "dark", language: "hr" });
-    };
-    const s = document.createElement("script");
-    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=aibgTurnstileReady";
-    s.async = true;
-    document.head.append(s);
 
     const status = $("[data-partner-status]", form);
     const setStatus = (text, kind) => { status.textContent = text; status.className = "form__status" + (kind ? " is-" + kind : ""); };
+
+    // Dok Worker nije postavljen (forma: false), gumb otvori posjetiteljev program za e-mail
+    // s pripremljenom porukom, pa upit svejedno stigne do nas.
+    const local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const siteKey = local ? TURNSTILE_TEST_KEY : pc.turnstileSiteKey;
+    const live = Boolean(pc.forma && siteKey);
+
+    let widgetId = null;
+    if (live) {
+      const holder = $("[data-turnstile]", form);
+      window.aibgTurnstileReady = () => {
+        widgetId = window.turnstile.render(holder, {
+          sitekey: siteKey, action: "partner", theme: "dark", language: "hr", appearance: "interaction-only",
+        });
+      };
+      const s = document.createElement("script");
+      s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=aibgTurnstileReady";
+      s.async = true;
+      document.head.append(s);
+    }
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
         form.reportValidity();
-        setStatus("Provjerite označena polja.", "error");
+        setStatus("Upišite ispravnu e-mail adresu.", "error");
         return;
       }
       const data = new FormData(form);
+      if (!live) {
+        const body = `Pozdrav,\n\nzainteresirani smo za partnerstvo na AIBG-u XI. Javite nam se na ${data.get("email")}.\n`;
+        location.href = `mailto:${contact}?subject=${subject}&body=${encodeURIComponent(body)}`;
+        setStatus(`Otvaramo vaš program za e-mail. Ako se ništa ne otvori, pišite nam na ${contact}.`, "ok");
+        return;
+      }
       if (!data.get("cf-turnstile-response")) {
         setStatus("Pričekajte trenutak da se provjera završi pa pokušajte ponovno.", "error");
         return;
@@ -234,12 +245,12 @@
         const email = String(data.get("email"));
         if (window.turnstile && widgetId !== null) window.turnstile.remove(widgetId);
         box.replaceChildren(
-          el("h3", { class: "form__title", text: "Hvala na interesu!" }),
+          el("h2", { class: "form__title", text: "Hvala na interesu!" }),
           el("div", { class: "form__done" },
             el("p", { text: `Javit ćemo vam se s ponudom na ${email}.` }),
-            el("p", { text: "Ako vam se žuri, pišite nam izravno na " + (pc.kontaktEmail || "aibg@best.hr") + "." })));
+            el("p", { text: `Ako vam se žuri, pišite nam izravno na ${contact}.` })));
       } catch (err) {
-        setStatus(err.message + " Možete nam pisati i izravno na " + (pc.kontaktEmail || "aibg@best.hr") + ".", "error");
+        setStatus(`${err.message} Možete nam pisati i izravno na ${contact}.`, "error");
         btn.disabled = false;
         if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
       }

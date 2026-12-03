@@ -71,46 +71,26 @@
           </div>
 
           <div class="card form" data-partner-box>
-            <h2 class="form__title">Zatražite ponudu</h2>
-            <p class="form__intro">Javite nam se i poslat ćemo vam ponudu za suradnju na AIBG-u XI.</p>
-            <div class="partner-contact" data-partner-fallback>
-              <img class="partner-contact__photo" src="/img/tim/lea-krznaric.webp" alt="" width="600" height="600" loading="lazy">
-              <div>
-                <p class="partner-contact__name">Lea Krznarić</p>
-                <p class="partner-contact__role">Odgovorna za odnose s tvrtkama</p>
-              </div>
-              <a class="btn mailto-cta" href="mailto:lea.krznaric@best.hr?subject=Partnerstvo%20AIBG%20XI" data-partner-mail>Pišite nam: lea.krznaric@best.hr</a>
-              <p class="partner-contact__alt">ili na <a href="mailto:aibg@best.hr">aibg@best.hr</a></p>
-            </div>
-            <form data-partner-form hidden novalidate>
-              <div class="field">
-                <label for="p-tvrtka">Tvrtka</label>
-                <input id="p-tvrtka" name="tvrtka" type="text" autocomplete="organization" required maxlength="200">
-              </div>
-              <div class="field">
-                <label for="p-ime">Ime i prezime</label>
-                <input id="p-ime" name="ime" type="text" autocomplete="name" required maxlength="200">
-              </div>
-              <div class="field">
-                <label for="p-email">E-mail</label>
-                <input id="p-email" name="email" type="email" autocomplete="email" required maxlength="254">
-              </div>
-              <div class="field">
-                <label for="p-poruka">Poruka (neobavezno)</label>
-                <textarea id="p-poruka" name="poruka" maxlength="2000"></textarea>
+            <h2 class="form__title">Zainteresirani ste?</h2>
+            <p class="form__intro">Ostavite e-mail i javit ćemo vam se s ponudom za suradnju na AIBG-u XI.</p>
+            <form class="signup" data-partner-form novalidate>
+              <label class="visually-hidden" for="p-email">E-mail adresa</label>
+              <div class="signup__row">
+                <input id="p-email" name="email" type="email" placeholder="vi@tvrtka.hr" autocomplete="email" required maxlength="254">
+                <button class="btn" type="submit">Zainteresirani smo</button>
               </div>
               <div class="hp" aria-hidden="true">
                 <label for="p-web">Web stranica</label>
                 <input id="p-web" name="web" type="text" tabindex="-1" autocomplete="off">
               </div>
-              <label class="check">
-                <input type="checkbox" name="privola" value="da" required>
-                <span>Slažem se da BEST Zagreb spremi ove podatke i koristi ih samo za slanje ponude i dogovor oko partnerstva na AIBG-u XI. Podatke brišemo nakon natjecanja.</span>
-              </label>
               <div data-turnstile></div>
-              <button class="btn" type="submit">Pošalji upit</button>
+              <p class="signup__note">Adresu koristimo samo za ponudu i dogovor oko partnerstva, a brišemo je nakon natjecanja.</p>
               <p class="form__status" role="status" aria-live="polite" data-partner-status></p>
             </form>
+            <div class="partner-direct">
+              <img class="partner-direct__photo" src="/img/tim/lea-krznaric.webp" alt="" width="600" height="600" loading="lazy">
+              <p>Radije izravno? Pišite Lei Krznarić<br><a href="mailto:lea.krznaric@best.hr?subject=Partnerstvo%20AIBG%20XI" data-partner-mail>lea.krznaric@best.hr</a></p>
+            </div>
           </div>
           <span class="tri tri--partner-a" aria-hidden="true"><svg><use href="#trokut"/></svg></span>
           <span class="tri tri--partner-b" aria-hidden="true"><svg><use href="#trokut"/></svg></span>

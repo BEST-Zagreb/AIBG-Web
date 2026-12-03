@@ -2,11 +2,11 @@
 // Statične datoteke poslužuje Cloudflare bez pokretanja ovog koda; Worker se pokreće
 // samo za /api/* (vidi assets.run_worker_first u wrangler.jsonc).
 //
-// POST /api/partner: provjeri Turnstile, spremi upit u D1 (tablica partner_upiti)
-// i pošalji obavijest e-mailom (MAIL_TO, MAIL_CC) s Reply-To adresom pošiljatelja.
+// POST /api/partner: tvrtka ostavi samo e-mail. Worker provjeri Turnstile, spremi adresu u D1
+// (tablica partner_upiti) i pošalje obavijest e-mailom (MAIL_TO, MAIL_CC) s Reply-To na tu adresu.
 
 const MAX_BODY = 16 * 1024;
-const LIMITS = { tvrtka: 200, ime: 200, email: 254, poruka: 2000 };
+const MAX_EMAIL = 254;
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]+@[^\s@<>()[\]\\,;:"]+\.[^\s@<>()[\]\\,;:"]{2,}$/;
 const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
 
@@ -53,23 +53,9 @@ async function handlePartner(request, env, ctx, url) {
   // Zamka za botove: polje "web" je skriveno od ljudi. Botu glumimo uspjeh i ništa ne spremamo.
   if (str(form.get("web"))) return json({ ok: true });
 
-  const data = {
-    tvrtka: str(form.get("tvrtka")),
-    ime: str(form.get("ime")),
-    email: str(form.get("email")).toLowerCase(),
-    poruka: str(form.get("poruka")),
-  };
-  if (!data.tvrtka || !data.ime || !data.email) {
-    return json({ ok: false, greska: "Ispunite tvrtku, ime i e-mail." }, 400);
-  }
-  for (const [key, max] of Object.entries(LIMITS)) {
-    if (data[key].length > max) return json({ ok: false, greska: "Neko polje je predugo." }, 400);
-  }
-  if (!EMAIL_RE.test(data.email)) {
+  const email = str(form.get("email")).toLowerCase();
+  if (!email || email.length > MAX_EMAIL || !EMAIL_RE.test(email)) {
     return json({ ok: false, greska: "E-mail adresa nije ispravna." }, 400);
-  }
-  if (form.get("privola") !== "da") {
-    return json({ ok: false, greska: "Za slanje je potrebna privola za spremanje podataka." }, 400);
   }
 
   const human = await verifyTurnstile(str(form.get("cf-turnstile-response")), request, env, allowed);
@@ -80,18 +66,18 @@ async function handlePartner(request, env, ctx, url) {
   // Ista adresa u 10 minuta: ne spremamo i ne šaljemo dvaput.
   const recent = await env.DB
     .prepare("SELECT COUNT(*) AS n FROM partner_upiti WHERE email = ?1 AND kreirano > strftime('%Y-%m-%dT%H:%M:%SZ', 'now', '-10 minutes')")
-    .bind(data.email)
+    .bind(email)
     .first("n");
   if (recent > 0) return json({ ok: true });
 
   await env.DB
-    .prepare("INSERT INTO partner_upiti (tvrtka, ime, email, poruka, stranica) VALUES (?1, ?2, ?3, ?4, ?5)")
-    .bind(data.tvrtka, data.ime, data.email, data.poruka || null, url.hostname)
+    .prepare("INSERT INTO partner_upiti (email, stranica) VALUES (?1, ?2)")
+    .bind(email, url.hostname)
     .run();
 
-  // Upit je spremljen; e-mail šaljemo nakon odgovora da posjetitelj ne čeka.
+  // Adresa je spremljena; e-mail šaljemo nakon odgovora da posjetitelj ne čeka.
   ctx.waitUntil(
-    notify(env, data, url.hostname).catch((err) =>
+    notify(env, email, url.hostname).catch((err) =>
       console.error("partner: e-mail nije poslan", err && err.code, err && err.message)),
   );
   return json({ ok: true });
@@ -118,27 +104,23 @@ async function verifyTurnstile(token, request, env, allowed) {
   }
 }
 
-async function notify(env, d, host) {
+async function notify(env, email, host) {
   const to = list(env.MAIL_TO);
   const cc = list(env.MAIL_CC);
   if (!env.MAIL_FROM || !to.length) return;
-  const oneLine = (s) => s.replace(/[\r\n]+/g, " ").slice(0, 120);
+  const domain = email.split("@").pop();
   const message = {
     from: { email: env.MAIL_FROM, name: "AIBG web" },
     to,
-    replyTo: { email: d.email, name: oneLine(d.ime) },
-    subject: `AIBG XI: upit za partnerstvo (${oneLine(d.tvrtka)})`,
+    replyTo: { email },
+    subject: `AIBG XI: interes za partnerstvo (${domain})`,
     text: [
-      "Novi upit za partnerstvo s web stranice AIBG-a.",
+      "Tvrtka je na web stranici AIBG-a ostavila e-mail i želi ponudu za partnerstvo.",
       "",
-      `Tvrtka: ${d.tvrtka}`,
-      `Ime i prezime: ${d.ime}`,
-      `E-mail: ${d.email}`,
-      "Poruka:",
-      d.poruka || "(bez poruke)",
+      `E-mail: ${email}`,
       "",
-      "Odgovorom na ovaj e-mail pišete izravno pošiljatelju.",
-      `Upit je spremljen i u bazu (Cloudflare D1, tablica partner_upiti). Poslano s: ${host}`,
+      "Odgovorom na ovaj e-mail pišete izravno toj adresi.",
+      `Adresa je spremljena i u bazu (Cloudflare D1, tablica partner_upiti). Poslano s: ${host}`,
     ].join("\n"),
   };
   if (cc.length) message.cc = cc;
