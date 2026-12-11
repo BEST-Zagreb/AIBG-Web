@@ -206,6 +206,9 @@ main { overflow-x: hidden; overflow-x: clip; }
 }
 .card--photo { margin: 0; }
 .card--photo img { width: 100%; height: 100%; object-fit: cover; }
+/* Fotografija se reže na visinu susjedne kartice s tekstom, umjesto da sama određuje visinu reda
+   (inače kartica s tekstom dobije prazan prostor na dnu). Na mobitelu visinu daje aspect-ratio. */
+.card--fill img { position: absolute; inset: 0; object-position: var(--fill-pos, 50% 50%); }
 .card__kicker { display: flex; align-items: center; gap: 12px; color: var(--grey); font-weight: 400; font-size: 16px; letter-spacing: .05em; text-transform: uppercase; }
 .card__kicker img { width: 22px; height: 22px; }
 .card__icon { width: 28px; height: 28px; }
@@ -215,7 +218,7 @@ main { overflow-x: hidden; overflow-x: clip; }
 .why { position: relative; margin-top: 48px; display: grid; gap: 48px; }
 .why__row { display: grid; gap: 47px; }
 .why__row--a { grid-template-columns: 722fr 454fr; min-height: 402px; }
-.why__row--b { grid-template-columns: 426fr 750fr; min-height: 325px; }
+.why__row--b { grid-template-columns: 426fr 750fr; }
 .prize { padding: 38px 40px; display: flex; flex-direction: column; }
 .prize__total { font-family: var(--display); color: var(--blue); font-size: clamp(36px, 3.34vw, 48px); line-height: 1.2; margin-top: 30px; }
 .prize .card__text { margin-top: 22px; max-width: 546px; }
