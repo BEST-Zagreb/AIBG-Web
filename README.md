@@ -96,6 +96,13 @@ za prijave (odgovori u tablici u mapi Pax, AIBG 2027 (11.0)).
 Logotipove spremiti u `img/partneri/` (SVG ili PNG na prozirnoj podlozi, svijetli za tamnu pozadinu).
 Izvor logotipova: Drive, AIBG 2027 (11.0) → Logotipovi → Logići firmi.
 
+### Fotografije tima
+
+Stranica koristi samo `img/tim/*.webp` (600×600, glava pri vrhu, oči na oko 40 % visine, lice oko 40 % širine).
+Originali su na Driveu: AIBG 2027 (11.0) → Dizajn → Fotografije tima. Kad se slika mijenja, spremiti je pod
+**novim imenom** (npr. `ime-prezime-2.webp`) i ažurirati `data/tim.json`: `/img/*` se kešira tjedan dana, pa bi
+posjetitelji pod starim imenom i dalje vidjeli staru sliku.
+
 ## Forma za partnere
 
 Tvrtka upiše samo e-mail i klikne "Zainteresirani smo". Worker adresu sprema u Cloudflare D1 (tablica
