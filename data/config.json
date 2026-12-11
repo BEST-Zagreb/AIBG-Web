@@ -6,8 +6,8 @@
     "link": ""
   },
   "partneri": {
-    "forma": false,
-    "turnstileSiteKey": "",
+    "forma": true,
+    "turnstileSiteKey": "0x4AAAAAAGrAn3A0f1RZmQHg",
     "kontaktEmail": "lea.krznaric@best.hr"
   }
 }
