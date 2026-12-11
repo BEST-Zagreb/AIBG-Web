@@ -30,20 +30,24 @@
   "env": {
     // Grana dev se deploya kao zaseban Worker (aibg-web-dev) na aibg.dev.best.hr.
     // Wrangler ne nasljeđuje vars i bindinge u okruženja, zato su ponovljeni.
+    // Forma na devu je uključena za testiranje i koristi zasebnu bazu aibg-web-dev (EU),
+    // da testni upiti ne završe među pravima.
     "dev": {
       "name": "aibg-web-dev",
       "vars": {
         "ALLOWED_HOSTS": "aibg.dev.best.hr",
         "MAIL_FROM": "web@aibg.best.hr",
-        "MAIL_TO": "lea.krznaric@best.hr",
         "MAIL_CC": "hana.hodak@best.hr"
-      }
-      // ,"d1_databases": [
-      //   { "binding": "DB", "database_name": "aibg-web", "database_id": "UPISATI_ID_BAZE", "migrations_dir": "migrations" }
-      // ],
-      // "send_email": [
-      //   { "name": "EMAIL", "allowed_destination_addresses": ["lea.krznaric@best.hr", "hana.hodak@best.hr"] }
-      // ]
+        // MAIL_TO (testni primatelj) je tajna, da adresa nije u javnom repozitoriju:
+        // npx wrangler secret put MAIL_TO --env dev
+      },
+      "d1_databases": [
+        { "binding": "DB", "database_name": "aibg-web-dev", "database_id": "dc0b3dc8-a7c8-4484-8df8-4e27887c6405", "migrations_dir": "migrations" }
+      ],
+      // Bez popisa adresa: na besplatnom planu Cloudflare ionako šalje samo na potvrđene adrese.
+      "send_email": [
+        { "name": "EMAIL" }
+      ]
     }
   }
 }

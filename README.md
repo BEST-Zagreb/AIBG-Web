@@ -104,21 +104,33 @@ Dok forma nije uključena (`"forma": false`), isti gumb otvori posjetiteljev pro
 porukom Lei. To radi samo ako posjetitelj ima postavljen program za e-mail, pa formu uključiti prije nego što
 se stranica šalje tvrtkama. Ispod forme uvijek stoji Lein e-mail za izravan kontakt.
 
-Jednokratno postavljanje na Cloudflareu (račun BEST Zagreb):
+Račun BEST Zagreb je na besplatnom planu, pa Cloudflare šalje e-mailove samo na **potvrđene adrese**
+(Destination addresses; svaka adresa jednom klikne link za potvrdu). Slanje na bilo koju adresu traži Workers Paid.
+Login admin@best.hr vidi dva računa, zato Wrangleru zadati račun: `CLOUDFLARE_ACCOUNT_ID=60595b2740a2fab81f9e5b84585aeecd`.
 
-1. **D1 baza:** `npx wrangler d1 create aibg-web`, pa ID upisati u `wrangler.jsonc` (oba mjesta) i odkomentirati
-   `d1_databases`. Tablicu napraviti s `npx wrangler d1 migrations apply aibg-web --remote`.
-2. **Email Routing na poddomeni:** best.hr pošta ide preko Googlea, zato Email Routing uključiti na poddomeni
-   `aibg.best.hr` (Compute → Email Service → Email Routing), ne na best.hr. Pošiljatelj je `web@aibg.best.hr`.
-3. **Adrese primatelja:** pod Destination addresses dodati `lea.krznaric@best.hr` i `hana.hodak@best.hr`;
-   obje moraju kliknuti link za potvrdu. Zatim odkomentirati `send_email` u `wrangler.jsonc`.
-4. **Turnstile:** napraviti widget za `aibg.best.hr` i `aibg.dev.best.hr`. Site key upisati u
-   `data/config.json` (`partneri.turnstileSiteKey`), a tajni ključ postaviti s
-   `npx wrangler secret put TURNSTILE_SECRET` (i s `--env dev` za dev).
-5. U `data/config.json` staviti `"forma": true`.
+Već postavljeno (prosinac 2026.):
+
+- **Email Routing na poddomeni `aibg.best.hr`** (MX i SPF zapisi na aibg.best.hr). Pošiljatelj je `web@aibg.best.hr`.
+  Cloudflare zato best.hr u Email Routingu prikazuje kao "misconfigured", jer MX zapisi best.hr pokazuju na Google.
+  **To je ispravno, ne "popravljati"**: popravak bi preusmjerio svu @best.hr poštu s Googlea na Cloudflare.
+- **Turnstile widget** "AIBG web - forma za partnere" za `aibg.best.hr` i `aibg.dev.best.hr`. Site key je u
+  `data/config.json`, tajni ključ je postavljen na `aibg-web-dev` (`TURNSTILE_SECRET`).
+- **Dev (aibg.dev.best.hr):** baza `aibg-web-dev` (EU), forma uključena. Testni primatelj je tajna `MAIL_TO`
+  (`npx wrangler secret put MAIL_TO --env dev`), kopija ide Hani. Potvrđene adrese: albert.marsic@best.hr i
+  hana.hodak@best.hr.
+
+Za uključivanje na aibg.best.hr:
+
+1. **D1 baza:** `npx wrangler d1 create aibg-web --jurisdiction eu` (podaci ostaju u EU), ID upisati u
+   `wrangler.jsonc` i odkomentirati `d1_databases`. Tablicu napraviti s
+   `npx wrangler d1 migrations apply aibg-web --remote`.
+2. **Adrese primatelja:** `npx wrangler email routing addresses create lea.krznaric@best.hr` i Lea klikne link za
+   potvrdu. Zatim odkomentirati `send_email` u `wrangler.jsonc`.
+3. **Turnstile:** tajni ključ widgeta (dashboard → Turnstile) postaviti s `npx wrangler secret put TURNSTILE_SECRET`.
+4. U `data/config.json` na grani main staviti `"forma": true`.
 
 Trošak: sve je unutar besplatnih limita (100.000 Worker zahtjeva i 100.000 zapisa u D1 dnevno; e-mailovi na
-potvrđene adrese su besplatni). Upite pregledati u Cloudflare dashboardu (D1 → aibg-web → Console):
+potvrđene adrese su besplatni). Upite pregledati u Cloudflare dashboardu (D1 → aibg-web, za dev aibg-web-dev → Console):
 `SELECT * FROM partner_upiti ORDER BY id DESC;` Nakon natjecanja obrisati: `DELETE FROM partner_upiti;`
 
 Sljedeće godine u `wrangler.jsonc` promijeniti `MAIL_TO`, `MAIL_CC` i `allowed_destination_addresses`, a nove adrese
