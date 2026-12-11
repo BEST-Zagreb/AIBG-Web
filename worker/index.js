@@ -112,7 +112,8 @@ async function notify(env, email, host) {
   const message = {
     from: { email: env.MAIL_FROM, name: "AIBG web" },
     to,
-    replyTo: { email },
+    // Kao tekst, ne { email }: Cloudflare odbija adresu-objekt bez polja name (TypeError) i e-mail se ne pošalje.
+    replyTo: email,
     subject: `AIBG XI: interes za partnerstvo (${domain})`,
     text: [
       "Tvrtka je na web stranici AIBG-a ostavila e-mail i želi ponudu za partnerstvo.",
