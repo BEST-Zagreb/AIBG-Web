@@ -36,10 +36,10 @@
       "name": "aibg-web-dev",
       "vars": {
         "ALLOWED_HOSTS": "aibg.dev.best.hr",
-        "MAIL_FROM": "web@aibg.best.hr",
-        "MAIL_CC": "hana.hodak@best.hr"
-        // MAIL_TO (testni primatelj) je tajna, da adresa nije u javnom repozitoriju:
+        "MAIL_FROM": "web@aibg.best.hr"
+        // Testni primatelji su tajne, da se mogu mijenjati bez commita i da adrese nisu u javnom repozitoriju:
         // npx wrangler secret put MAIL_TO --env dev
+        // npx wrangler secret put MAIL_CC --env dev   (neobavezno; bez nje nema kopije)
       },
       "d1_databases": [
         { "binding": "DB", "database_name": "aibg-web-dev", "database_id": "dc0b3dc8-a7c8-4484-8df8-4e27887c6405", "migrations_dir": "migrations" }

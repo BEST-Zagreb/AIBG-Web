@@ -115,8 +115,8 @@ Već postavljeno (prosinac 2026.):
   **To je ispravno, ne "popravljati"**: popravak bi preusmjerio svu @best.hr poštu s Googlea na Cloudflare.
 - **Turnstile widget** "AIBG web - forma za partnere" za `aibg.best.hr` i `aibg.dev.best.hr`. Site key je u
   `data/config.json`, tajni ključ je postavljen na `aibg-web-dev` (`TURNSTILE_SECRET`).
-- **Dev (aibg.dev.best.hr):** baza `aibg-web-dev` (EU), forma uključena. Testni primatelj je tajna `MAIL_TO`
-  (`npx wrangler secret put MAIL_TO --env dev`), kopija ide Hani. Potvrđene adrese: albert.marsic@best.hr i
+- **Dev (aibg.dev.best.hr):** baza `aibg-web-dev` (EU), forma uključena. Testni primatelji su tajne `MAIL_TO` i
+  (neobavezno) `MAIL_CC` (`npx wrangler secret put MAIL_TO --env dev`). Potvrđene adrese: albert.marsic@best.hr i
   hana.hodak@best.hr.
 
 Za uključivanje na aibg.best.hr:
