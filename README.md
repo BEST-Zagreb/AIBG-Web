@@ -116,11 +116,12 @@ Već postavljeno (prosinac 2026.):
 - **Turnstile widget** "AIBG web - forma za partnere" za `aibg.best.hr` i `aibg.dev.best.hr`. Site key je u
   `data/config.json`, tajni ključ je postavljen na `aibg-web-dev` (`TURNSTILE_SECRET`).
 - **Dev (aibg.dev.best.hr):** baza `aibg-web-dev` (EU), forma uključena. Primatelji su tajne `MAIL_TO`
-  (lea.krznaric@best.hr) i `MAIL_CC` (hana.hodak@best.hr, gracia.hlobik@best.hr), mijenjaju se s
+  (Lea) i `MAIL_CC` (Hana, Gracia), svaka osoba na @best.hr i @best-eu.org; mijenjaju se s
   `npx wrangler secret put MAIL_TO --env dev`. Sve adrese primatelja moraju biti potvrđene (Destination addresses);
   dok neka nije, e-mail se ne pošalje, ali je adresa tvrtke spremljena u bazi.
-- **Dodane adrese primatelja:** lea.krznaric@best.hr, hana.hodak@best.hr, gracia.hlobik@best.hr (i testna
+- **Dodane adrese primatelja:** lea.krznaric, hana.hodak i gracia.hlobik na @best.hr i @best-eu.org (i testna
   albert.marsic@best.hr). Status: `npx wrangler email routing addresses list`.
+- Na stranici se javno prikazuju @best-eu.org adrese (`data/tim.json`, `kontaktEmail` u `data/config.json`).
 
 Za uključivanje na aibg.best.hr:
 
