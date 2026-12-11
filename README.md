@@ -1,6 +1,6 @@
 # AIBG
 
-Web stranica **AI BattleGround XI** (13. i 14. ožujka 2027.), studentskog AI hackathona koji organizira BEST Zagreb.
+Web stranica **AI BattleGround 11** (13. i 14. ožujka 2027.), studentskog AI hackathona koji organizira BEST Zagreb.
 Izrađena prema Figma dizajnu (datoteka "AIBG", stranica Web, okvir `Desktop - 3`).
 
 Običan HTML, CSS i JavaScript, bez frameworka i build koraka, po uzoru na

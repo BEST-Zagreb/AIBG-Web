@@ -1,4 +1,4 @@
-// AIBG XI – ponašanje stranice. Bez frameworka i build koraka.
+// AIBG 11 – ponašanje stranice. Bez frameworka i build koraka.
 // Sadržaj koji se mijenja tijekom godine je u /data/*.json (vidi README).
 (() => {
   "use strict";
@@ -188,7 +188,7 @@
     const form = $("[data-partner-form]");
     if (!box || !form) return;
     const contact = pc.kontaktEmail || "aibg@best.hr";
-    const subject = encodeURIComponent("Partnerstvo AIBG XI");
+    const subject = encodeURIComponent("Partnerstvo AIBG 11");
     for (const a of $$("[data-partner-mail]")) {
       a.href = `mailto:${contact}?subject=${subject}`;
       a.textContent = contact;
@@ -226,7 +226,7 @@
       }
       const data = new FormData(form);
       if (!live) {
-        const body = `Pozdrav,\n\nzainteresirani smo za partnerstvo na AIBG-u XI. Javite nam se na ${data.get("email")}.\n`;
+        const body = `Pozdrav,\n\nzainteresirani smo za partnerstvo na AIBG-u 11. Javite nam se na ${data.get("email")}.\n`;
         location.href = `mailto:${contact}?subject=${subject}&body=${encodeURIComponent(body)}`;
         setStatus(`Otvaramo vaš program za e-mail. Ako se ništa ne otvori, pišite nam na ${contact}.`, "ok");
         return;
